@@ -5,7 +5,15 @@ from pydantic import BaseModel
 from typing import Literal
 import pandas as pd
 
+from fastapi.middleware.cors import CORSMiddleware
+
 app = FastAPI()
+
+app.add_middleware(CORSMiddleware,
+                   allow_origins=["http://127.0.0.1:5000"],
+                   allow_methods=["*"],
+                   allow_headers=["*"])
+
 filename ="C:\workspace\opencv14\model\Galton_pipeline.joblib"
 
 model = joblib.load(filename)
